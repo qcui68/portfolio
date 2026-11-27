@@ -12,20 +12,22 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+    /* New palette (revamp in progress) */
     :root {
-      --bg:        #efeee8;
-      --navy:      #2E4256;
-      --navy-soft: #3D4F68;
-      --muted:     #6B7280;
-      --accent:    #C8B89A;
-      --card-bg:   #F7F6F1;
+      --cream:  #F5F1E8;
+      --brown:  #4D392E;
+      --olive:  #7F7A31;
+      --mist:   #D1D5D8;
+      --tan:    #B29A76;
+      --sand:   #E3CFAB;
+      --sage:   #C1BE9D;
     }
 
     html { scroll-behavior: smooth; }
 
     body {
-      background-color: var(--bg);
-      color: var(--navy);
+      background-color: var(--cream);
+      color: var(--brown);
       font-family: 'Averia Serif Libre', serif;
       font-weight: 300;
       font-size: 16px;
@@ -35,7 +37,7 @@
       flex-direction: column;
     }
 
-    /* ── Nav (same as index.html) ── */
+    /* ── Nav (same as the other pages) ── */
     nav {
       display: flex;
       align-items: center;
@@ -47,15 +49,11 @@
       gap: 30px;
     }
 
-    nav .nav-links {
-      display: flex;
-      gap: 35px;
-      list-style: none;
-    }
+    nav .nav-links { display: flex; gap: 35px; list-style: none; }
 
     nav .nav-links a {
       text-decoration: none;
-      color: var(--navy);
+      color: var(--brown);
       font-size: 15px;
       font-weight: 500;
       letter-spacing: 0.01em;
@@ -64,25 +62,9 @@
 
     nav .nav-links a:hover { opacity: 0.55; }
 
-    /* Active page highlight */
-    nav .nav-links a.active {
-      border-bottom: 2px solid var(--navy);
-      padding-bottom: 2px;
-    }
-
-    nav .nav-icons {
-      display: flex;
-      gap: 16px;
-      align-items: center;
-    }
-
-    nav .nav-icons a {
-      color: var(--navy);
-      opacity: 0.75;
-      transition: opacity 0.2s;
-    }
-
-    nav .nav-icons a:hover { opacity: 1; }
+    nav .nav-icons { display: flex; gap: 16px; align-items: center; }
+    nav .nav-icons a { color: var(--brown); transition: opacity 0.2s; }
+    nav .nav-icons a:hover { opacity: 0.6; }
     nav .nav-icons svg { width: 22px; height: 22px; }
 
     /* ── Back link ── */
@@ -92,98 +74,71 @@
       max-width: 1600px;
       margin: 0 auto;
       padding: 0 260px;
-      font-size: 14px;
-      color: var(--navy-soft);
+      font-family: 'Pangolin', cursive;
+      font-size: 16px;
+      color: var(--brown);
       text-decoration: none;
-      opacity: 0.8;
+      opacity: 0.75;
       transition: opacity 0.2s;
     }
 
     .back-link:hover { opacity: 1; }
 
-    /* ── Page header ── */
-    .page-header {
-      width: 100%;
-      max-width: 1600px;
-      margin: 0 auto;
-      padding: 48px 260px 32px;
-    }
-
-    .page-header h1 {
-      font-family: 'Pangolin', cursive;
-      font-size: clamp(36px, 4vw, 52px);
-      font-weight: 400;
-      color: var(--navy);
-    }
-
-    /* ── Projects list ── */
+    /* ── Project page (same look as the Floating Garden page, original arrangement kept) ── */
     .projects-list {
       width: 100%;
       max-width: 1600px;
       margin: 0 auto;
-      padding: 0 260px 80px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .proj-card {
-      position: relative;
-      background-color: var(--card-bg);
-      border-radius: 10px;
-      padding: 28px 32px;
+      padding: 28px 260px 100px;
+      font-family: 'Pangolin', cursive;
+      font-weight: 400;
     }
 
     .proj-header {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      gap: 24px;
+      gap: 6px 24px;
       flex-wrap: wrap;
+      margin-bottom: 32px;
     }
 
     .proj-title {
-      font-family: 'Pangolin', cursive;
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--navy);
-      /* Pangolin only ships one weight, so font-weight alone does nothing —
-         this shadow trick fakes a touch of extra stroke thickness. */
-      text-shadow: 0.2px 0 currentColor, -0.2px 0 currentColor;
+      font-size: clamp(34px, 3.5vw, 50px);
+      font-weight: 400;
+      line-height: 1.1;
     }
 
     .proj-tags {
-      font-family: 'Pangolin', cursive;
-      font-size: 17px;
-      font-weight: 400;
-      color: var(--navy);
+      font-size: 19px;
+      line-height: 1.4;
       white-space: nowrap;
+      margin-left: auto;   /* stays on the right, even when it drops under a long title */
     }
 
-    /* ── Photos (left) + overview/skills (right) ── */
-    .proj-overview-block {
-      margin-top: 20px;
-    }
-
-    .proj-label {
-      font-family: 'Pangolin', cursive;
-      font-size: 18px;
+    .proj-label,
+    .proj-info-box h4 {
+      font-size: 22px;
       font-weight: 400;
-      color: var(--navy);
-      margin-bottom: 10px;
+      letter-spacing: 0.01em;
+      color: var(--olive);
+      line-height: 1.3;
+      margin-bottom: 4px;
     }
 
-    .proj-overview {
-      font-size: 15px;
-      color: var(--navy);
-      line-height: 1.7;
+    .proj-overview,
+    .skills-columns li,
+    .contributions li {
+      font-size: 18px;
+      line-height: 1.85;
     }
 
+    /* ── Photo (left) + skills/contributions panel (right) ── */
     .proj-body {
       display: flex;
       align-items: flex-start;
       gap: 32px;
-      margin-top: 24px;
+      margin-top: 56px;
       flex-wrap: wrap;
     }
 
@@ -193,8 +148,6 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      overflow-y: auto;
-      padding-right: 8px;
     }
 
     .proj-media-col img,
@@ -202,16 +155,10 @@
       width: 100%;
       height: auto;
       flex-shrink: 0;
-      border-radius: 8px;
       display: block;
-      box-shadow: 0 6px 20px rgba(46, 66, 86, 0.15);
     }
 
-    .proj-media-col video { background-color: #d9d7cd; }
-
-    .proj-media-col.fill {
-      overflow: hidden;
-    }
+    .proj-media-col.fill { overflow: hidden; }
 
     .proj-media-col.fill img,
     .proj-media-col.fill video {
@@ -220,86 +167,53 @@
       object-position: center 65%;
     }
 
-    .proj-media-col::-webkit-scrollbar { width: 6px; }
-    .proj-media-col::-webkit-scrollbar-track { background: transparent; }
-    .proj-media-col::-webkit-scrollbar-thumb {
-      background-color: var(--accent);
-      border-radius: 3px;
-    }
-
     .proj-info-box {
       flex: 0 0 600px;
-      border-radius: 10px;
-      padding: 28px;
+      border-radius: 4px;
+      padding: 36px 40px;
+      background-color: rgba(209, 213, 216, 0.4);
     }
 
-    .proj-info-box h4 {
-      font-family: 'Pangolin', cursive;
-      font-size: 18px;
-      font-weight: 400;
-      color: var(--navy);
-      margin-bottom: 14px;
-    }
-
-    .proj-info-box h4:not(:first-child) {
-      margin-top: 24px;
-    }
+    .proj-info-box h4:not(:first-child) { margin-top: 36px; }
+    .proj-info-box h4 { margin-bottom: 8px; }
 
     .skills-columns {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 24px;
+      gap: 0 28px;
     }
 
     .skills-columns ul,
-    .contributions {
-      list-style: none;
-    }
+    .contributions { list-style: none; }
 
     .skills-columns li,
     .contributions li {
-      font-size: 15px;
-      color: var(--navy);
-      margin-bottom: 10px;
-      padding-left: 18px;
       position: relative;
-      line-height: 1.5;
+      padding-left: 24px;
     }
 
     .skills-columns li::before,
     .contributions li::before {
       content: "•";
       position: absolute;
-      left: 0;
-      color: var(--navy);
+      left: 4px;
     }
 
     /* ── Responsive ── */
+    @media (max-width: 1100px) {
+      nav, .back-link { padding-left: 48px; padding-right: 48px; }
+      .projects-list { padding: 28px 48px 80px; }
+    }
+
     @media (max-width: 900px) {
       nav { padding: 20px 24px; }
       .back-link { padding: 0 24px; }
-      .page-header { padding: 24px 24px 20px; }
+      .projects-list { padding: 24px 24px 60px; }
 
-      .projects-list {
-        padding: 0 24px 60px;
-      }
-
-      .proj-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
-      }
-
-      .proj-body {
-        flex-direction: column;
-      }
-
-      .proj-media-col {
-        flex: 0 0 auto;
-        width: 100%;
-      }
-
-      .skills-columns { flex-direction: column; gap: 4px; }
+      .proj-body { flex-direction: column; }
+      .proj-media-col { flex: 0 0 auto; width: 100%; }
+      .proj-info-box { flex: 0 0 auto; width: 100%; padding: 28px 24px; }
+      .skills-columns { flex-direction: column; }
     }
   </style>
 </head>
@@ -309,7 +223,6 @@
   <nav>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
-      <li><a href="about.html">About Me</a></li>
       <li><a href="projects.html" class="active">Projects</a></li>
       <li><a href="experiences.html">Experiences</a></li>
       <li><a href="creative.html">Creative Corner</a></li>
@@ -328,13 +241,12 @@
   <a class="back-link" href="projects.html">&larr; Back to Projects</a>
 
   <!-- ── Project ── -->
-  <main class="projects-list" style="padding-top: 24px;">
+  <main class="projects-list">
 
     <!-- Autonomous Line Following Robot -->
     <div class="proj-card">
       <div class="proj-header">
         <h1 class="proj-title">Autonomous Line Following Robot</h1>
-        <p class="proj-tags">Sep 2024 - Jan 2025</p>
       </div>
 
       <div class="proj-overview-block">
@@ -350,7 +262,7 @@
           <img src="photos/robot.jpeg" alt="Autonomous Line Following Robot" />
         </div>
 
-        <div class="proj-info-box" style="background-color:rgba(66,125,185,0.45);">
+        <div class="proj-info-box">
           <h4>KEY SKILLS</h4>
           <div class="skills-columns">
             <ul>

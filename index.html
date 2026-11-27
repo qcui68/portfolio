@@ -14,19 +14,22 @@
     /* ── Reset & base ───────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+    /* New palette (revamp in progress, landing page first) */
     :root {
-      --bg:        #efeee8;
-      --navy:      #2E4256;
-      --navy-soft: #3D4F68;
-      --muted:     #6B7280;
-      --accent:    #C8B89A;   /* warm tan — used sparingly */
+      --cream:  #F5F1E8;   /* page background */
+      --brown:  #4D392E;   /* text, icons, lines */
+      --olive:  #7F7A31;
+      --mist:   #D1D5D8;
+      --tan:    #B29A76;
+      --sand:   #E3CFAB;
+      --sage:   #C1BE9D;   /* footer band */
     }
 
     html { scroll-behavior: smooth; }
 
     body {
-      background-color: var(--bg);
-      color: var(--navy);
+      background-color: var(--cream);
+      color: var(--brown);
       font-family: 'Averia Serif Libre', serif;
       font-weight: 300;
       font-size: 16px;
@@ -56,7 +59,7 @@
 
     nav .nav-links a {
       text-decoration: none;
-      color: var(--navy);
+      color: var(--brown);
       font-size: 15px;
       font-weight: 500;
       letter-spacing: 0.01em;
@@ -72,7 +75,7 @@
     }
 
     nav .nav-icons a {
-      color: var(--navy);
+      color: var(--brown);
       transition: opacity 0.2s;
     }
 
@@ -100,7 +103,7 @@
       font-size: clamp(36px, 4vw, 52px);
       font-weight: 400;
       font-style: normal;
-      color: var(--navy);
+      color: var(--brown);
       line-height: 1.1;
       margin-bottom: 28px;
     }
@@ -109,7 +112,7 @@
       font-family: 'Pangolin', cursive;
       font-size: 18px;
       font-weight: 400;
-      color: var(--navy);
+      color: var(--brown);
       line-height: 1.7;
     }
 
@@ -124,9 +127,23 @@
       width: var(--frame-w);
       padding: calc(var(--frame-w) * 0.046) calc(var(--frame-w) * 0.144)
                calc(var(--frame-w) * 0.023) calc(var(--frame-w) * 0.071);
-      background-color: #f8f7f4;
-      box-shadow: 0 4px 12px rgba(46, 66, 86, 0.18);
+      background-color: #FAF8F3;
+      box-shadow: 0 4px 12px rgba(77, 57, 46, 0.18);
       transform: rotate(4.8deg);
+      position: relative;
+    }
+
+    /* Washi tape holding the photo (hand-painted look; swap photos/washi-tape.png to change it) */
+    .polaroid::before {
+      content: "";
+      position: absolute;
+      top: calc(var(--frame-w) * -0.045);
+      left: 50%;
+      width: calc(var(--frame-w) * 0.285);
+      height: calc(var(--frame-w) * 0.085);
+      transform: translateX(-50%) rotate(-3.5deg);
+      background: url("photos/washi-tape.png") center / 100% 100% no-repeat;
+      filter: drop-shadow(0 1px 1px rgba(77, 57, 46, 0.22));
     }
 
     .polaroid img {
@@ -140,12 +157,27 @@
     /* ── Footer / Let's Connect ─────────────────────── */
     /* Full-width tinted band; content stays aligned with the header */
     footer {
+      position: relative;
       width: 100%;
-      background-color: #e4e4dd;
+      background-color: var(--sage);
       padding: 56px max(260px, calc(50% - 540px)) 64px;
       display: grid;
       grid-template-columns: 1fr 1fr;
       align-items: stretch;
+    }
+
+    /* Scalloped top edge */
+    footer::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: calc(100% - 3px);
+      height: 42px;
+      /* each tile is one wide bump; neighbours meet in a shallow dip (not down to the band) */
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 42' preserveAspectRatio='none'%3E%3Cpath fill='%23C1BE9D' d='M0 42V30C5 13 24 0 50 0S95 13 100 30V42Z'/%3E%3C/svg%3E")
+                  0 0 / clamp(90px, 10%, 170px) 42px repeat-x;
+      pointer-events: none;
     }
 
     .footer-left h2 {
@@ -153,7 +185,7 @@
       font-size: 36px;
       font-weight: 400;
       font-style: normal;
-      color: var(--navy);
+      color: var(--brown);
       line-height: 1.2;
       margin-bottom: 6px;
     }
@@ -161,8 +193,8 @@
     .footer-left p {
       font-family: 'Pangolin', cursive;
       font-size: 17px;
-      color: var(--navy);
-      max-width: 430px;
+      color: var(--brown);
+      max-width: 390px;
       line-height: 1.7;
     }
 
@@ -173,14 +205,14 @@
       align-items: flex-start;
       justify-content: center;
       gap: 12px;
-      border-left: 1px solid var(--navy);
+      border-left: 1px solid var(--brown);
       padding: 16px 0 18px 90px;
     }
 
     .footer-right .email {
       font-family: 'Pangolin', cursive;
       font-size: 17px;
-      color: var(--navy);
+      color: var(--brown);
     }
 
     .footer-right .email a {
@@ -198,7 +230,7 @@
     }
 
     .footer-icons a {
-      color: var(--navy);
+      color: var(--brown);
       transition: opacity 0.2s;
     }
 
@@ -221,6 +253,8 @@
       .hero-photo { margin: 0 0 12px; }
       .polaroid { --frame-w: min(100%, 340px); width: var(--frame-w); }
 
+      footer::before { background-size: 25% 42px; }
+
       footer {
         grid-template-columns: 1fr;
         gap: 28px;
@@ -229,7 +263,7 @@
 
       .footer-right {
         border-left: none;
-        border-top: 1px solid var(--navy);
+        border-top: 1px solid var(--brown);
         padding: 24px 0 0;
         justify-content: flex-start;
       }
@@ -242,7 +276,6 @@
   <nav>
     <ul class="nav-links">
       <li><a href="#">Home</a></li>
-      <li><a href="about.html">About Me</a></li>
       <li><a href="projects.html">Projects</a></li>
       <li><a href="experiences.html">Experiences</a></li>
       <li><a href="creative.html">Creative Corner</a></li>

@@ -12,20 +12,22 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+    /* New palette (revamp in progress) */
     :root {
-      --bg:        #efeee8;
-      --navy:      #2E4256;
-      --navy-soft: #3D4F68;
-      --muted:     #6B7280;
-      --accent:    #C8B89A;
-      --card-bg:   #F7F6F1;
+      --cream:  #F5F1E8;
+      --brown:  #4D392E;
+      --olive:  #7F7A31;
+      --mist:   #D1D5D8;
+      --tan:    #B29A76;
+      --sand:   #E3CFAB;
+      --sage:   #C1BE9D;
     }
 
     html { scroll-behavior: smooth; }
 
     body {
-      background-color: var(--bg);
-      color: var(--navy);
+      background-color: var(--cream);
+      color: var(--brown);
       font-family: 'Averia Serif Libre', serif;
       font-weight: 300;
       font-size: 16px;
@@ -55,7 +57,7 @@
 
     nav .nav-links a {
       text-decoration: none;
-      color: var(--navy);
+      color: var(--brown);
       font-size: 15px;
       font-weight: 500;
       letter-spacing: 0.01em;
@@ -64,11 +66,6 @@
 
     nav .nav-links a:hover { opacity: 0.55; }
 
-    /* Active page highlight */
-    nav .nav-links a.active {
-      border-bottom: 2px solid var(--navy);
-      padding-bottom: 2px;
-    }
 
     nav .nav-icons {
       display: flex;
@@ -77,8 +74,7 @@
     }
 
     nav .nav-icons a {
-      color: var(--navy);
-      opacity: 0.75;
+      color: var(--brown);
       transition: opacity 0.2s;
     }
 
@@ -97,7 +93,7 @@
       font-family: 'Pangolin', cursive;
       font-size: clamp(36px, 4vw, 52px);
       font-weight: 400;
-      color: var(--navy);
+      color: var(--brown);
     }
 
     /* ── Project overview cards ── */
@@ -116,18 +112,19 @@
       display: flex;
       flex-direction: column;
       padding: 22px 22px 24px;
-      background-color: #D5DCCE;
+      background-color: var(--mist);
       border-radius: 6px;
-      color: var(--navy);
+      color: var(--brown);
       text-decoration: none;
-      box-shadow: 0 1px 3px rgba(46, 66, 86, 0.08);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 1px 3px rgba(77, 57, 46, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
     }
 
     .project-card:hover,
     .project-card:focus-visible {
+      background-color: var(--sage);
       transform: translateY(-4px);
-      box-shadow: 0 10px 22px rgba(46, 66, 86, 0.16);
+      box-shadow: 0 10px 22px rgba(77, 57, 46, 0.16);
     }
 
     .project-card img {
@@ -146,13 +143,16 @@
     }
 
     .project-card .project-summary {
-      font-size: 14px;
+      font-family: 'Pangolin', cursive;
+      color: rgba(77, 57, 46, 0.8);   /* 80% opacity */
+      font-size: 15px;
       line-height: 1.75;
       margin-top: 8px;
     }
 
     .project-card .project-tags {
-      font-size: 14px;
+      font-family: 'Pangolin', cursive;
+      font-size: 15px;
       margin-top: auto;
       padding-top: 18px;
     }
@@ -186,7 +186,6 @@
   <nav>
     <ul class="nav-links">
       <li><a href="index.html">Home</a></li>
-      <li><a href="about.html">About Me</a></li>
       <li><a href="projects.html" class="active">Projects</a></li>
       <li><a href="experiences.html">Experiences</a></li>
       <li><a href="creative.html">Creative Corner</a></li>
