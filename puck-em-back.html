@@ -8,24 +8,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Pangolin&display=swap" rel="stylesheet">
-
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+    /* New palette (revamp in progress) */
     :root {
-      --bg:        #efeee8;
-      --navy:      #2E4256;
-      --navy-soft: #3D4F68;
-      --muted:     #6B7280;
-      --accent:    #C8B89A;
-      --card-bg:   #F7F6F1;
+      --cream:  #F5F1E8;
+      --brown:  #4D392E;
+      --olive:  #7F7A31;
+      --mist:   #D1D5D8;
+      --tan:    #B29A76;
+      --sand:   #E3CFAB;
+      --sage:   #C1BE9D;
     }
 
     html { scroll-behavior: smooth; }
 
     body {
-      background-color: var(--bg);
-      color: var(--navy);
+      background-color: var(--cream);
+      color: var(--brown);
       font-family: 'Averia Serif Libre', serif;
       font-weight: 300;
       font-size: 16px;
@@ -35,7 +36,7 @@
       flex-direction: column;
     }
 
-    /* ── Nav (same as index.html) ── */
+    /* ── Nav (same as the other pages) ── */
     nav {
       display: flex;
       align-items: center;
@@ -47,15 +48,11 @@
       gap: 30px;
     }
 
-    nav .nav-links {
-      display: flex;
-      gap: 35px;
-      list-style: none;
-    }
+    nav .nav-links { display: flex; gap: 35px; list-style: none; }
 
     nav .nav-links a {
       text-decoration: none;
-      color: var(--navy);
+      color: var(--brown);
       font-size: 15px;
       font-weight: 500;
       letter-spacing: 0.01em;
@@ -64,25 +61,9 @@
 
     nav .nav-links a:hover { opacity: 0.55; }
 
-    /* Active page highlight */
-    nav .nav-links a.active {
-      border-bottom: 2px solid var(--navy);
-      padding-bottom: 2px;
-    }
-
-    nav .nav-icons {
-      display: flex;
-      gap: 16px;
-      align-items: center;
-    }
-
-    nav .nav-icons a {
-      color: var(--navy);
-      opacity: 0.75;
-      transition: opacity 0.2s;
-    }
-
-    nav .nav-icons a:hover { opacity: 1; }
+    nav .nav-icons { display: flex; gap: 16px; align-items: center; }
+    nav .nav-icons a { color: var(--brown); transition: opacity 0.2s; }
+    nav .nav-icons a:hover { opacity: 0.6; }
     nav .nav-icons svg { width: 22px; height: 22px; }
 
     /* ── Back link ── */
@@ -92,214 +73,360 @@
       max-width: 1600px;
       margin: 0 auto;
       padding: 0 260px;
-      font-size: 14px;
-      color: var(--navy-soft);
+      font-family: 'Pangolin', cursive;
+      font-size: 16px;
+      color: var(--brown);
       text-decoration: none;
-      opacity: 0.8;
+      opacity: 0.75;
       transition: opacity 0.2s;
     }
 
     .back-link:hover { opacity: 1; }
 
-    /* ── Page header ── */
-    .page-header {
+    /* ── Project page ── */
+    .project {
       width: 100%;
-      max-width: 1600px;
-      margin: 0 auto;
-      padding: 48px 260px 32px;
-    }
-
-    .page-header h1 {
+      padding: 28px 0 100px;
       font-family: 'Pangolin', cursive;
-      font-size: clamp(36px, 4vw, 52px);
       font-weight: 400;
-      color: var(--navy);
     }
 
-    /* ── Projects list ── */
-    .projects-list {
+    .wrap {
       width: 100%;
       max-width: 1600px;
       margin: 0 auto;
-      padding: 0 260px 80px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
+      padding: 0 260px;
     }
 
-    .proj-card {
-      position: relative;
-      background-color: var(--card-bg);
-      border-radius: 10px;
-      padding: 28px 32px;
+    .project h1 {
+      font-size: clamp(34px, 3.5vw, 50px);
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: 32px;
     }
 
-    .proj-header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    .proj-title {
-      font-family: 'Pangolin', cursive;
+    /* small olive label (OVERVIEW, KEY SKILLS ...) */
+    .project .label {
       font-size: 22px;
-      font-weight: 700;
-      color: var(--navy);
-      /* Pangolin only ships one weight, so font-weight alone does nothing —
-         this shadow trick fakes a touch of extra stroke thickness. */
-      text-shadow: 0.2px 0 currentColor, -0.2px 0 currentColor;
-    }
-
-    .proj-tags {
-      font-family: 'Pangolin', cursive;
-      font-size: 17px;
       font-weight: 400;
-      color: var(--navy);
-      white-space: nowrap;
+      letter-spacing: 0.01em;
+      color: var(--olive);
+      line-height: 1.3;
+      margin-bottom: 4px;
     }
 
-    /* ── Photos (left) + overview/skills (right) ── */
-    .proj-overview-block {
-      margin-top: 20px;
+    /* larger olive section heading */
+    .project h2 {
+      font-size: clamp(22px, 2.3vw, 30px);
+      font-weight: 400;
+      color: var(--olive);
+      line-height: 1.25;
+      margin-bottom: 8px;
     }
 
-    .proj-label {
-      font-family: 'Pangolin', cursive;
+    .project p,
+    .project li {
       font-size: 18px;
-      font-weight: 400;
-      color: var(--navy);
-      margin-bottom: 10px;
+      line-height: 1.85;
     }
 
-    .proj-overview {
-      font-size: 15px;
-      color: var(--navy);
-      line-height: 1.7;
+    ul.bullets { list-style: none; }
+
+    ul.bullets li {
+      position: relative;
+      padding-left: 24px;
     }
 
-    .proj-body {
-      display: flex;
-      align-items: flex-start;
-      gap: 32px;
-      margin-top: 24px;
-      flex-wrap: wrap;
+    ul.bullets li::before {
+      content: "•";
+      position: absolute;
+      left: 4px;
     }
 
-    .proj-media-col {
-      flex: 1 1 0;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      overflow-y: auto;
-      padding-right: 8px;
+    .overview { margin-bottom: 64px; }
+
+    /* photo on the left, contributions + skills on the right */
+    .top-grid {
+      display: grid;
+      grid-template-columns: 38% minmax(0, 1fr);
+      column-gap: 14%;
+      align-items: center;
     }
 
-    .proj-media-col img,
-    .proj-media-col video {
-      width: 100%;
-      height: auto;
-      flex-shrink: 0;
-      border-radius: 8px;
-      display: block;
-      box-shadow: 0 6px 20px rgba(46, 66, 86, 0.15);
+    .photo-frame {
+      padding: 9px;
+      background-color: rgba(209, 213, 216, 0.5);
     }
 
-    .proj-media-col video { background-color: #d9d7cd; }
+    .photo-frame img { display: block; width: 100%; height: auto; }
 
-    .proj-media-col.fill {
-      overflow: hidden;
+    .contributions ul { max-width: 94%; }
+    .skills { margin-top: 36px; }
+    .skills-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+
+    /* ── Design Process band (full width) ── */
+    .band {
+      margin-top: 110px;
+      padding: 52px 0 56px;
+      background-color: rgba(209, 213, 216, 0.7);
     }
 
-    .proj-media-col.fill img,
-    .proj-media-col.fill video {
-      height: 100%;
-      object-fit: cover;
-      object-position: center 65%;
-    }
-
-    .proj-media-col::-webkit-scrollbar { width: 6px; }
-    .proj-media-col::-webkit-scrollbar-track { background: transparent; }
-    .proj-media-col::-webkit-scrollbar-thumb {
-      background-color: var(--accent);
-      border-radius: 3px;
-    }
-
-    .proj-info-box {
-      flex: 0 0 600px;
-      border-radius: 10px;
-      padding: 28px;
-    }
-
-    .proj-info-box h4 {
-      font-family: 'Pangolin', cursive;
-      font-size: 18px;
-      font-weight: 400;
-      color: var(--navy);
+    .band h2 {
+      color: var(--brown);
+      font-size: clamp(26px, 2.7vw, 38px);
       margin-bottom: 14px;
     }
 
-    .proj-info-box h4:not(:first-child) {
-      margin-top: 24px;
+    .band p { max-width: 1080px; }
+
+    .flow-scroll { overflow-x: auto; margin-top: 36px; }
+
+    .flow {
+      min-width: 640px;
+      background-color: rgba(245, 241, 232, 0.72);
+      border-radius: 4px;
+      padding: 10px 0;
     }
 
-    .skills-columns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 24px;
+    .flow svg { display: block; width: 100%; height: auto; }
+    .flow text { font-family: 'Pangolin', cursive; font-size: 21px; fill: var(--brown); }
+    .flow .arrow { fill: none; stroke: var(--olive); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ── Sections after the band ── */
+    .section { margin-top: 100px; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 30.5% minmax(0, 1fr);
+      column-gap: 6%;
+      align-items: start;
+      margin-top: 36px;
     }
 
-    .skills-columns ul,
-    .contributions {
-      list-style: none;
+    .lead { font-size: 1.2em; color: var(--olive); }
+    .accent { color: var(--olive); }
+    .left-notes p + p { margin-top: 28px; }
+
+    .req-panel {
+      padding: 22px 32px 26px;
+      background-color: rgba(193, 190, 157, 0.4);
+      border-radius: 4px;
     }
 
-    .skills-columns li,
-    .contributions li {
-      font-size: 15px;
-      color: var(--navy);
-      margin-bottom: 10px;
-      padding-left: 18px;
+    /* title = same size/colour as "Needs statement:"; terms = body size; descriptions smaller */
+    .req-panel .req-title { font-size: 21.6px; color: var(--olive); line-height: 1.5; margin-bottom: 6px; }
+    .req-panel li { line-height: 1.7; margin-bottom: 4px; }
+    .req-panel li b { font-weight: 400; font-size: 1em; }
+    .req-panel li span { font-size: 15px; }
+
+    /* ── Concept table: requirement label | photos + captions ── */
+    .concept-table { margin-top: 64px; display: grid; row-gap: 11px; }
+
+    .concept-row {
+      display: grid;
+      grid-template-columns: 17% minmax(0, 1fr);
+      min-height: 120px;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .concept-label {
       position: relative;
-      line-height: 1.5;
+      display: flex;
+      align-items: center;
+      padding: 12px 24px;
+      background-color: rgba(209, 213, 216, 0.85);
+      font-size: 16px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.55;
     }
 
-    .skills-columns li::before,
-    .contributions li::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      color: var(--navy);
+    .concept-body {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 14px 5%;
+      background-color: rgba(227, 207, 171, 0.42);
     }
+
+    .concept-body .pair { display: flex; align-items: center; gap: 12px; }
+
+    .concept-body .cap {
+      max-width: 210px;
+      font-size: 18px;
+      line-height: 1.7;
+    }
+
+    /* photo slot: height set per photo, width follows its aspect ratio */
+    .concept-body img,
+    .concept-body .icon-box {
+      display: block;
+      height: var(--h);
+      aspect-ratio: var(--ar);
+      object-fit: cover;
+      flex: 0 0 auto;
+    }
+
+    .icon-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(245, 241, 232, 0.6);
+    }
+
+    .icon-box svg { width: 62%; height: auto; }
+
+    /* ── Concept Selection: tan band, sage panel with a scalloped left edge ── */
+    .band2 {
+      --pad: 260px;
+      --apex: 0.57;               /* where the scallops peak, as a share of the content width */
+      position: relative;
+      margin-top: 72px;
+      padding: 46px 0 60px;
+      background-color: rgba(227, 207, 171, 0.45);
+      container-type: inline-size;
+      overflow: hidden;
+    }
+
+    .band2-sage {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: calc((100cqw - min(100cqw, 1600px)) / 2 + var(--pad)
+                 + (min(100cqw, 1600px) - 2 * var(--pad)) * var(--apex) + 24px);
+      background-color: var(--sage);
+    }
+
+    /* five rounded bumps down the left edge */
+    .band2-sage::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: calc(100% - 1px);
+      width: 25px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 100' preserveAspectRatio='none'%3E%3Cpath d='M24 0C9 3 0 24 0 50S9 97 24 100Z' fill='%23C1BE9D'/%3E%3C/svg%3E") 0 0 / 100% 20% repeat-y;
+    }
+
+    .band2-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 52%) minmax(0, 1fr);
+      column-gap: 10%;
+      align-items: start;
+    }
+
+    .concepts .concept + .concept { margin-top: 44px; }
+    .concepts h3 { font-size: 21.6px; font-weight: 400; color: var(--olive); line-height: 1.5; }
+    .concepts li { font-size: 18px; line-height: 1.75; }
+
+    .protos {
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: space-between;
+      column-gap: 22px;
+      row-gap: 52px;
+      padding-top: 6px;
+    }
+
+    .protos figure { width: min-content; }
+
+    .protos img {
+      display: block;
+      height: var(--h);
+      aspect-ratio: var(--ar);
+      object-fit: cover;
+      outline: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .protos figcaption {
+      width: 0;
+      min-width: 100%;
+      margin-top: 6px;
+      white-space: nowrap;
+      font-family: 'Averia Serif Libre', serif;
+      font-weight: 300;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    /* ── Concept comparison table ── */
+    .compare { margin-top: 72px; display: grid; row-gap: 6px; }
+
+    .compare-row {
+      display: grid;
+      grid-template-columns: 17% minmax(0, 1fr) minmax(0, 1fr);
+      border-radius: 4px;
+      background-color: rgba(227, 207, 171, 0.42);
+    }
+
+    .compare-head { padding: 12px 0; }
+    .compare-head span {
+      padding: 0 12px;
+      font-size: 20px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--olive);
+    }
+
+    .compare-label {
+      align-self: center;
+      padding: 0 14px;
+      text-align: center;
+      font-size: 21.6px;
+      line-height: 1.5;
+      color: var(--olive);
+    }
+
+    .compare-row:not(.compare-head) { padding: 18px 0; }
+    .compare-cell { padding: 0 30px 0 12px; }
+    .compare-cell li { font-size: 18px; line-height: 1.75; }
+
+    .after-compare { margin-top: 36px; }
 
     /* ── Responsive ── */
+    @media (max-width: 1100px) {
+      .band2 { --pad: 48px; }
+      nav, .back-link { padding-left: 48px; padding-right: 48px; }
+      .wrap { padding: 0 48px; }
+      .top-grid { grid-template-columns: 1fr; row-gap: 40px; }
+      .two-col { grid-template-columns: 1fr; row-gap: 32px; }
+    }
+
     @media (max-width: 900px) {
       nav { padding: 20px 24px; }
       .back-link { padding: 0 24px; }
-      .page-header { padding: 24px 24px 20px; }
+      .wrap { padding: 0 24px; }
+      .band { margin-top: 70px; padding: 36px 0 40px; }
+      .section { margin-top: 64px; }
+      .skills-cols { grid-template-columns: 1fr; }
+      .concept-row { grid-template-columns: 1fr; }
+      .concept-label { padding: 12px 18px; }
+      .concept-body { flex-wrap: wrap; justify-content: flex-start; padding: 16px 18px; }
+      .concept-body .cap { max-width: none; }
 
-      .projects-list {
-        padding: 0 24px 60px;
-      }
+      /* Concept Selection: stack the sage panel under the text, no scallops */
+      .band2 { --pad: 24px; padding: 36px 0 0; }
+      .band2-sage { display: none; }
+      .band2-grid { grid-template-columns: 1fr; row-gap: 36px; }
+      .protos { grid-template-columns: 1fr 1fr; background-color: var(--sage); margin: 0 -24px; padding: 32px 24px 36px; column-gap: 20px; }
+      .protos figure { width: auto; }
+      .protos img { width: 100%; height: auto; }
+      .protos figcaption { width: auto; white-space: normal; }
 
-      .proj-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 4px;
-      }
+      /* Design Process diagram: scroll sideways instead of shrinking the text */
+      .flow { overflow-x: auto; }
+      .flow svg { min-width: 640px; }
 
-      .proj-body {
-        flex-direction: column;
-      }
-
-      .proj-media-col {
-        flex: 0 0 auto;
-        width: 100%;
-      }
-
-      .skills-columns { flex-direction: column; gap: 4px; }
+      /* comparison table: one column per concept stacks under its label */
+      .compare-row { grid-template-columns: 1fr; }
+      .compare-head { display: none; }
+      .compare-label { text-align: left; padding: 0 18px 8px; }
+      .compare-cell { padding: 4px 18px; }
+      .compare-cell::before { content: attr(data-concept); display: block; padding-left: 4px; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--olive); }
     }
   </style>
 </head>
@@ -327,81 +454,310 @@
   <a class="back-link" href="projects.html">&larr; Back to Projects</a>
 
   <!-- ── Project ── -->
-  <main class="projects-list" style="padding-top: 24px;">
+  <main class="project">
 
-    <!-- Puck 'em Back -->
-    <div class="proj-card">
-      <div class="proj-header">
-        <h1 class="proj-title">Puck 'em Back</h1>
-      </div>
+    <div class="wrap">
+      <h1>Puck ’em Back</h1>
 
-      <div class="proj-overview-block">
-        <p class="proj-label">OVERVIEW</p>
-        <p class="proj-overview">
-          Puck 'em Back is an arcade game inspired by Plants vs. Zombies based off of
-          air hockey table mechanisms. The premise of the game is for the user to use
-          the hockey puck to hit the zombies and prevent them from crossing the red
-          line. Once a zombie crosses the red line, they've invaded and you're out.
+      <section class="overview">
+        <p class="label">OVERVIEW</p>
+        <p>
+          Puck ’em Back is an arcade game inspired by Plants vs. Zombies based off of air
+          hockey table mechanisms. The premise of the game is for the user to use the hockey
+          puck to hit the zombies and prevent them from crossing the red line. Once a zombie
+          cross the red line, they’ve invaded and you’re out.
         </p>
-      </div>
+      </section>
 
-      <div class="proj-body">
-        <div class="proj-media-col">
-          <img src="photos/airhockey.jpeg" alt="Puck 'em Back arcade game" />
-          <img src="photos/arcade-components.png" alt="Labeled diagram of Puck 'em Back table" />
-          <video controls poster="photos/airhockey.jpeg">
-            <source src="photos/puck-em-back-demo.mp4" type="video/mp4">
-            Your browser doesn't support embedded video.
-          </video>
-          <img src="photos/puck-em-back-7-seg.jpeg" alt="Puck 'em Back 7 segment display" />
-        </div>
+      <div class="top-grid">
+        <figure class="photo-frame">
+          <img src="photos/airhockey.jpeg" alt="Puck ’em Back arcade game" />
+        </figure>
 
-        <div class="proj-info-box" style="background-color:#E7CFAE;">
-          <h4>KEY SKILLS</h4>
-          <div class="skills-columns">
-            <ul>
-              <li>Circuit Design</li>
-              <li>Soldering</li>
+        <div>
+          <section class="contributions">
+            <p class="label">KEY CONTRIBUTIONS</p>
+            <ul class="bullets">
+              <li>Designed and painted the scoreboard layout</li>
+              <li>Designed and soldered the electrical circuit for the timer and scoring display using shift registers, Arduino Mega, and 7 segment displays</li>
+              <li>Final systems integration, integrating the mechanical motors with timer and hit detection and audio</li>
             </ul>
-            <ul>
-              <li>Arduino</li>
-              <li>C++</li>
-            </ul>
-            <ul>
-              <li>Systems Integration</li>
-            </ul>
-          </div>
+          </section>
 
-          <h4>KEY CONTRIBUTIONS</h4>
-          <ul class="contributions">
-            <li>Designed and painted the scoreboard layout</li>
-            <li>Designed and soldered the electrical circuit for the timer and scoring display using shift registers, Arduino, and 7 segment displays</li>
-            <li>Final systems integration, integrating the mechanical motors with timer and hit detection and audio</li>
-          </ul>
+          <section class="skills">
+            <p class="label">KEY SKILLS</p>
+            <div class="skills-cols">
+              <ul class="bullets">
+                <li>Circuit Design</li>
+                <li>Soldering</li>
+                <li>User Design &amp; Research</li>
+              </ul>
+              <ul class="bullets">
+                <li>Arduino</li>
+                <li>C++</li>
+                <li>Systems Integration</li>
+              </ul>
+            </div>
+          </section>
         </div>
       </div>
     </div>
 
-  </main>
+    <!-- ── Design Process ── -->
+    <section class="band">
+      <div class="wrap">
+        <h2>Design Process</h2>
+        <p>
+          For this capstone project, we wanted to utilize the fast pace nature of the popular
+          air hockey arcade game and create our own version. This project combines both user
+          experience game design, electronics, mechanical, and firmware design.
+        </p>
 
-  <script>
-    function syncMediaHeights() {
-      const isStacked = window.matchMedia('(max-width: 900px)').matches;
-      document.querySelectorAll('.proj-body').forEach(body => {
-        const media = body.querySelector('.proj-media-col');
-        const infoBox = body.querySelector('.proj-info-box');
-        if (!media || !infoBox) return;
-        const height = isStacked ? '' : infoBox.offsetHeight + 'px';
-        if (media.classList.contains('fill')) {
-          media.style.height = height;
-        } else {
-          media.style.maxHeight = height;
-        }
-      });
-    }
-    window.addEventListener('load', syncMediaHeights);
-    window.addEventListener('resize', syncMediaHeights);
-  </script>
+        <div class="flow-scroll">
+          <div class="flow">
+          <svg viewBox="0 0 1108 276" role="img" aria-label="Design process: user research, concept development, concept selection, then a loop of prototyping, testing and iteration">
+            <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#7F7A31" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+            <text x="77" y="127">User</text><text x="77" y="161">Research</text>
+            <path class="arrow" d="M179 138 H258" marker-end="url(#ah)"/>
+            <text x="311" y="127">Concept</text><text x="311" y="161">Development</text>
+            <path class="arrow" d="M466 136 H544" marker-end="url(#ah)"/>
+            <text x="590" y="124">Concept</text><text x="590" y="158">Selection</text>
+            <path class="arrow" d="M657 95 C 672 76, 690 56, 731 48" marker-end="url(#ah)"/>
+            <text x="760" y="40">Prototyping</text>
+            <path class="arrow" d="M922 47 C 955 55, 972 72, 992 102" marker-end="url(#ah)"/>
+            <text x="960" y="141">Testing</text>
+            <path class="arrow" d="M992 180 C 978 205, 955 224, 922 237" marker-end="url(#ah)"/>
+            <text x="776" y="251">Iteration</text>
+            <path class="arrow" d="M728 237 C 696 232, 672 212, 655 184" marker-end="url(#ah)"/>
+          </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── User Research ── -->
+    <section class="section wrap">
+      <h2>User Research - Understanding Stakeholder Needs</h2>
+      <p>
+        We interviewed various potential stakeholders to gather information about what makes a
+        good arcade game. This allowed us to create a list of requirements that we will follow
+        as we design the game.
+      </p>
+
+      <div class="two-col">
+        <div class="left-notes">
+          <p><span class="lead">Stakeholders:</span> our game is targeted at arcade game goers, specifically in the age range of 13-24 years old.</p>
+          <p><span class="lead">Needs statement:</span> design and build an arcade-style game using air hockey mechanisms that is <span class="accent">fun</span> and engaging.</p>
+        </div>
+
+        <div class="req-panel">
+          <p class="req-title">Game Requirements:</p>
+          <ul class="bullets">
+            <li><b>Attractive:</b> <span>visually appealing that people want to come play</span></li>
+            <li><b>Engaging:</b> <span>something that people would want to play again</span></li>
+            <li><b>Easy to Understand:</b> <span>instructions are simple and intuitive</span></li>
+            <li><b>Can be both Single and Multiplayer:</b> <span>more fun when you get to play with friends</span></li>
+            <li><b>Safe</b></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Concept Development ── -->
+    <section class="section wrap">
+      <h2>Concept Development - Designing to Meet Requirements</h2>
+      <p>
+        Through our interviews, we concluded that balancing game difficulty is the key to an
+        engaging game. The game has to be challenging enough to make players want to play again
+        and beat their high score. To gather ideas, we also went to a local arcade game place to
+        find inspiration.
+      </p>
+
+      <!-- Photos live in photos/puck-concept/ — replace each placeholder .jpg with the real one (same filename) -->
+      <div class="concept-table">
+
+        <div class="concept-row">
+          <div class="concept-label">Attractive</div>
+          <div class="concept-body">
+            <img src="photos/puck-concept/attractive-1.jpg" alt="Arcade cabinet with bright LED lights" style="--h:87px; --ar:80/140" />
+            <p class="cap">Bright LED lights</p>
+            <div class="pair">
+              <img src="photos/puck-concept/attractive-2.jpg" alt="Arcade game with a themed scoreboard" style="--h:81px; --ar:267/130" />
+              <img src="photos/puck-concept/attractive-3.jpg" alt="Bold themed arcade game art" style="--h:81px; --ar:231/130" />
+            </div>
+            <p class="cap">Bold, themed game art</p>
+          </div>
+        </div>
+
+        <div class="concept-row">
+          <div class="concept-label">Engaging</div>
+          <div class="concept-body">
+            <img src="photos/puck-concept/engaging-1.jpg" alt="Arcade scoreboards showing the high score" style="--h:70px; --ar:366/113" />
+            <p class="cap">High score displayed to encourage others to beat it</p>
+            <div class="icon-box" style="--h:69px; --ar:117/112" role="img" aria-label="Speaker icon">
+              <svg viewBox="0 0 64 56" fill="none" stroke="#C4C7CA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h11l16-13v40L15 35H4z" fill="#C4C7CA"/><path d="M40 18c4 5 4 15 0 20M48 11c8 9 8 25 0 34"/></svg>
+            </div>
+            <p class="cap">Audio feedback when you score</p>
+          </div>
+        </div>
+
+        <div class="concept-row">
+          <div class="concept-label">Easy to Understand</div>
+          <div class="concept-body">
+            <div class="pair">
+              <img src="photos/puck-concept/easy-1.jpg" alt="Game with short on-screen instructions" style="--h:89px; --ar:111/143" />
+              <img src="photos/puck-concept/easy-2.jpg" alt="Game instructions panel" style="--h:89px; --ar:97/143" />
+            </div>
+            <p class="cap">Simple instructions in short sentences</p>
+            <img src="photos/puck-concept/easy-3.jpg" alt="Arcade game with a large clear scoreboard" style="--h:85px; --ar:107/137" />
+            <p class="cap">Scoreboard is clear and big</p>
+          </div>
+        </div>
+
+        <div class="concept-row">
+          <div class="concept-label">Can be Single or Two Player</div>
+          <div class="concept-body">
+            <img src="photos/puck-concept/multiplayer-1.jpg" alt="Two-lane arcade game" style="--h:89px; --ar:110/143" />
+            <p class="cap">Most multiplayer games were vs. but you can also play by yourself</p>
+            <img src="photos/puck-concept/multiplayer-2.jpg" alt="Arcade game with a leader board" style="--h:90px; --ar:110/144" />
+            <p class="cap">Leader board at the end increases engagement</p>
+          </div>
+        </div>
+
+        <div class="concept-row">
+          <div class="concept-label">Game is Safe</div>
+          <div class="concept-body">
+            <img src="photos/puck-concept/safe-1.jpg" alt="Air hockey table with an acrylic barrier" style="--h:88px; --ar:190/142" />
+            <p class="cap">Acrylic plastic preventing people from reaching too far</p>
+            <img src="photos/puck-concept/safe-2.jpg" alt="Air hockey table with rounded corners" style="--h:91px; --ar:115/147" />
+            <p class="cap">Rounded corners around the table</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── Concept Selection ── -->
+    <section class="section wrap">
+      <h2>Concept Selection - Selecting the most promising idea</h2>
+      <p>
+        As a team, we each came up with our own twist on the traditional air hockey game and came
+        together to share our ideas. This also included the types of mechanisms that we would
+        implement to build the game. Two ideas stood out and we did a physical and digital
+        prototype to understand the game play better and gathered user feedback.
+      </p>
+    </section>
+
+    <div class="band2">
+      <div class="band2-sage" aria-hidden="true"></div>
+      <div class="wrap band2-grid">
+        <div class="concepts">
+          <div class="concept">
+            <h3>Concept 1: Shooting Based Game</h3>
+            <ul class="bullets">
+              <li>Goal: shoot as many pucks into the goals across the air hockey table in a set amount of time</li>
+              <li>There are multiple doors along the end and sides that would open up randomly</li>
+              <li>One offensive player will try to score</li>
+              <li>One defensive player will defend the rink by moving a goalie with a game controller to prevent the other player from scoring</li>
+              <li>Single player mode will score and defense will be automated</li>
+            </ul>
+          </div>
+
+          <div class="concept">
+            <h3>Concept 2: Defend the Rink!</h3>
+            <ul class="bullets">
+              <li>Inspired by Plants vs. Zombies, players must defend the ice rink against ‘zombies’ that are moving towards them</li>
+              <li>The players will hit the zombies with pucks to push them back and once a zombie crossed the red line, the player is dead</li>
+              <li>This can be either a single player or two player co-op game where both players can defend the rink</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Prototype photos: replace the placeholder .jpg files in photos/puck-concept/ (same filenames) -->
+        <div class="protos">
+          <figure>
+            <img src="photos/puck-concept/concept1-physical.jpg" alt="Cardboard physical prototype of concept 1" style="--h:210px; --ar:242/288" />
+            <figcaption>physical prototype - concept 1</figcaption>
+          </figure>
+          <figure>
+            <img src="photos/puck-concept/concept1-digital.jpg" alt="Digital prototype screen of concept 1" style="--h:210px; --ar:200/290" />
+            <figcaption>digital prototype - concept 1</figcaption>
+          </figure>
+          <figure>
+            <img src="photos/puck-concept/concept2-physical.jpg" alt="Cardboard physical prototype of concept 2" style="--h:224px; --ar:230/305" />
+            <figcaption>physical prototype - concept 2</figcaption>
+          </figure>
+          <figure>
+            <img src="photos/puck-concept/concept2-digital.jpg" alt="Digital prototype screen of concept 2" style="--h:224px; --ar:207/308" />
+            <figcaption>digital prototype - concept 2</figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+
+    <section class="wrap">
+      <div class="compare">
+        <div class="compare-row compare-head">
+          <span></span>
+          <span>Concept 1</span>
+          <span>Concept 2</span>
+        </div>
+
+        <div class="compare-row">
+          <div class="compare-label">Single and/or<br>Two Player</div>
+          <div class="compare-cell" data-concept="Concept 1">
+            <ul class="bullets">
+              <li>offense and defense players have very different roles</li>
+              <li>offense is a lot more hands on compared to the defense role</li>
+            </ul>
+          </div>
+          <div class="compare-cell" data-concept="Concept 2">
+            <ul class="bullets">
+              <li>both roles are equal</li>
+              <li>players are on the same team, different from many arcade games where its competitive between players</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="compare-row">
+          <div class="compare-label">Engaging</div>
+          <div class="compare-cell" data-concept="Concept 1">
+            <ul class="bullets">
+              <li>difficult to increase the game difficulty, it depends on the defensive player for two player mode</li>
+            </ul>
+          </div>
+          <div class="compare-cell" data-concept="Concept 2">
+            <ul class="bullets">
+              <li>more potential to make the game more difficult</li>
+              <li>e.g. increase zombie speed and zombie life</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="compare-row">
+          <div class="compare-label">Easy to<br>Understand</div>
+          <div class="compare-cell" data-concept="Concept 1">
+            <ul class="bullets">
+              <li>fairly easy to understand</li>
+            </ul>
+          </div>
+          <div class="compare-cell" data-concept="Concept 2">
+            <ul class="bullets">
+              <li>fairly easy to understand, most people know what Plants vs. Zombie is thus that gives them an idea of the game right away</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <p class="after-compare">
+        After user and instructor feedback, we decided to move forward with the second concept.
+        Mainly due to the imbalance of roles that the first game created which could make the
+        defensive role not as enjoyable. Concept 2 also stood out in terms of increasing game
+        difficulty.
+      </p>
+    </section>
+
+  </main>
 
 </body>
 </html>
