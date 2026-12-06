@@ -387,6 +387,61 @@
 
     .after-compare { margin-top: 36px; }
 
+    /* ── Prototyping / testing / iterating table ── */
+    .iter { margin-top: 36px; display: grid; row-gap: 3px; }
+
+    .iter-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      column-gap: 3px;
+    }
+
+    .iter-row > div { border-radius: 4px; padding: 20px 24px; }
+    .iter-head > div { padding: 14px 24px; font-size: 20px; letter-spacing: 0.02em; text-transform: uppercase; }
+    .iter-row p, .iter-row li { font-size: 18px; line-height: 1.7; }
+
+    .c-obs  { background-color: rgba(227, 207, 171, 0.5); }
+    .c-iter { background-color: rgba(209, 213, 216, 0.95); }
+    .c-res  { background-color: rgba(193, 190, 157, 0.95); }
+
+    .iter ul.bullets li { padding-left: 16px; }
+    .iter ul.bullets li::before { left: 0; }
+
+    /* ── User feedback + validation ── */
+    .feedback {
+      display: grid;
+      grid-template-columns: minmax(0, 40%) minmax(0, 44%);
+      justify-content: space-between;
+      align-items: start;
+    }
+
+    .feedback figure img { display: block; width: 100%; aspect-ratio: 370 / 222; object-fit: cover; }
+    .feedback figcaption { margin-top: 8px; font-family: 'Averia Serif Libre', serif; font-weight: 300; font-size: 11px; line-height: 1.4; }
+
+    .metric { margin-top: 28px; }
+    .metric ul { list-style: none; margin-top: 2px; }
+    .metric li { display: flex; align-items: center; gap: 12px; font-size: 18px; line-height: 1.55; }
+    .metric li::before { content: ""; flex: 0 0 18px; height: 18px; border-radius: 50%; background: var(--dot); }
+
+    .valid { margin-top: 64px; display: grid; row-gap: 3px; }
+
+    .valid-row {
+      display: grid;
+      grid-template-columns: 205fr 256fr 528fr;
+      column-gap: 3px;
+    }
+
+    .valid-row > div { border-radius: 4px; padding: 16px 22px; }
+    .valid-head > div { padding: 12px 22px; font-size: 22px; }
+    .valid-row p, .valid-row li { font-size: 17px; line-height: 1.7; }
+    .valid-row > div:not(.v-good):not(.v-ok) { background-color: rgba(227, 207, 171, 0.5); }
+    .valid-row:not(.valid-head) > div:not(.v-obs) { display: flex; align-items: center; }
+    .v-good { background-color: rgba(193, 190, 157, 0.95); }
+    .v-ok   { background-color: #F2E8A6; }
+    .valid ul.bullets li { padding-left: 16px; }
+    .valid ul.bullets li::before { left: 0; }
+    .valid .v-lead { margin-bottom: 2px; }
+
     /* ── Responsive ── */
     @media (max-width: 1100px) {
       .band2 { --pad: 48px; }
@@ -427,6 +482,22 @@
       .compare-label { text-align: left; padding: 0 18px 8px; }
       .compare-cell { padding: 4px 18px; }
       .compare-cell::before { content: attr(data-concept); display: block; padding-left: 4px; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--olive); }
+
+      /* iteration + validation tables: each row becomes a stacked card with labelled cells */
+      .iter, .valid { row-gap: 14px; }
+      .iter-row, .valid-row { grid-template-columns: 1fr; row-gap: 3px; }
+      .iter-head, .valid-head { display: none; }
+      .iter-row > div::before, .valid-row > div::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 4px;
+        font-size: 13px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        opacity: 0.75;
+      }
+      .valid-row:not(.valid-head) > div:not(.v-obs) { display: block; }
+      .feedback { grid-template-columns: 1fr; row-gap: 32px; }
     }
   </style>
 </head>
@@ -755,6 +826,168 @@
         defensive role not as enjoyable. Concept 2 also stood out in terms of increasing game
         difficulty.
       </p>
+    </section>
+
+    <!-- ── Prototyping, Testing, and Iterating ── -->
+    <section class="section wrap">
+      <h2>Prototyping, Testing, and Iterating</h2>
+      <p>After the game was built, we had many people in our stakeholder group to test play and gather feedback from them.</p>
+
+      <div class="iter">
+        <div class="iter-row iter-head">
+          <div class="c-obs">Observation</div>
+          <div class="c-iter">Iteration</div>
+          <div class="c-res">Result</div>
+        </div>
+
+        <div class="iter-row">
+          <div class="c-obs" data-label="Observation"><p>Game was too difficult, people lost very quickly and could barely make it past the first 30 seconds.</p></div>
+          <div class="c-iter" data-label="Iteration"><p>Instead of having the game end when one zombie reaches the finish line, we extended it to three zombies.</p></div>
+          <div class="c-res" data-label="Result">
+            <ul class="bullets">
+              <li>better balance of difficulty</li>
+              <li>most players were able to survive past the first half of the game</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="iter-row">
+          <div class="c-obs" data-label="Observation"><p>Players would try to reach as far as possible when hitting the pucks, sometimes almost touching the zombies.</p></div>
+          <div class="c-iter" data-label="Iteration"><p>Added a clear piece of acrylic in front of the rink. Limiting the space that players can shoot from.</p></div>
+          <div class="c-res" data-label="Result">
+            <ul class="bullets">
+              <li>helped a bit, but the clear barrier was not very visible for players so it got pushed and bent very easily</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="iter-row">
+          <div class="c-obs" data-label="Observation"><p>Players had to wait a long time for the puck to come back down, one puck made the game too slow paced.</p></div>
+          <div class="c-iter" data-label="Iteration"><p>Added a second puck and elevated the table so the pucks can return faster.</p></div>
+          <div class="c-res" data-label="Result">
+            <ul class="bullets">
+              <li>significantly improved game pace</li>
+              <li>would increase to 4 pucks for co-op version in the future</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="iter-row">
+          <div class="c-obs" data-label="Observation"><p>The rules were meant to have players use the puck to hit the ball to shoot, but many people got competitive and found it a lot easier to shoot the balls with their hands as it had better aim and strength.</p></div>
+          <div class="c-iter" data-label="Iteration"><p>Removed the rule that players must use the puck to shoot.</p></div>
+          <div class="c-res" data-label="Result">
+            <ul class="bullets">
+              <li>made the game more accessible for everyone (especially younger players with less strength)</li>
+              <li>allowed players to do what was comfortable for them</li>
+              <li>players had more fun and performed better</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── User Feedback and Validation ── -->
+    <section class="section wrap">
+      <div class="feedback">
+        <div>
+          <h2>User Feedback and Validation</h2>
+          <p>We presented the game at DAID (Design and Innovation Day) where approximately 100 people played our game in a span of 3 hours. This was the perfect place for us to validate our design.</p>
+
+          <div class="metric">
+            <p>Success Metric:</p>
+            <ul>
+              <li style="--dot:#C1BE9D">Good: fully meets original requirement</li>
+              <li style="--dot:#F2E8A6">Alright: original requirement partially met</li>
+              <li style="--dot:#A86868">Bad: did not meet requirement</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Replace photos/puck-concept/daid-team.jpg with the real photo (same filename) -->
+        <figure>
+          <img src="photos/puck-concept/daid-team.jpg" alt="Our team presenting the game at Design and Innovation Day" />
+          <figcaption>Our team presenting at Design and Innovation Day</figcaption>
+        </figure>
+      </div>
+
+      <div class="valid">
+        <div class="valid-row valid-head">
+          <div>Requirements</div>
+          <div>Validation Metrics</div>
+          <div>Observations</div>
+        </div>
+
+        <div class="valid-row">
+          <div data-label="Requirement"><p>Target Audience: arcade game goers ages 13-24</p></div>
+          <div data-label="Validation metric"><p>Game mostly attracts people ages 13-24</p></div>
+          <div class="v-obs v-good" data-label="Observations">
+            <ul class="bullets">
+              <li>Most players were college students</li>
+              <li>Some professors and kids under 13 played</li>
+              <li>Potentially reach people beyond our intended stakeholders</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="valid-row">
+          <div data-label="Requirement"><p>Game is attractive</p></div>
+          <div data-label="Validation metric"><p>Game elements are intriguing to people and invites them to play</p></div>
+          <div class="v-obs v-good" data-label="Observations">
+            <p class="v-lead">People were attracted to and pointed out the:</p>
+            <ul class="bullets">
+              <li>moving zombies with LEDs</li>
+              <li>arcade-like background music</li>
+              <li>LED lights around the game setup</li>
+              <li>bold scoreboard design</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="valid-row">
+          <div data-label="Requirement"><p>Game is engaging</p></div>
+          <div data-label="Validation metric"><p>People wanted to come back and play again</p></div>
+          <div class="v-obs v-good" data-label="Observations">
+            <ul class="bullets">
+              <li>There was a leaderboard for the event with a prize for the highest scorer</li>
+              <li>At least 10 people came back wanting to play again, because they wanted a higher score</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="valid-row">
+          <div data-label="Requirement"><p>Game is easy to understand</p></div>
+          <div data-label="Validation metric"><p>Only had to explain the instructions once, don’t need to give guidance during the game</p></div>
+          <div class="v-obs v-good" data-label="Observations">
+            <ul class="bullets">
+              <li>We were all able to explain the rules with minimal instructions</li>
+              <li>People were able to pick up how the game works by watching others play</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="valid-row">
+          <div data-label="Requirement"><p>Can be single or multiplayer</p></div>
+          <div data-label="Validation metric"><p>People can enjoy playing by themselves or with their friends</p></div>
+          <div class="v-obs v-ok" data-label="Observations">
+            <ul class="bullets">
+              <li>Many people played by themselves</li>
+              <li>Some played together with another friend, due to the size of the air hockey table, it was a bit quite tight, a full sized table would work well for two players</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="valid-row">
+          <div data-label="Requirement"><p>Game is safe</p></div>
+          <div data-label="Validation metric"><p>Pucks were contained and didn’t hit anyone</p></div>
+          <div class="v-obs v-ok" data-label="Observations">
+            <ul class="bullets">
+              <li>no one got hit/injured by the game</li>
+              <li>the ball sometimes would fly out of the table when someone hit it very hard</li>
+              <li>higher walls would be needed next time</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </section>
 
   </main>
