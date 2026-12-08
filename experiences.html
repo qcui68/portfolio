@@ -13,20 +13,19 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:        #efeee8;
-      --navy:      #2E4256;
-      --navy-soft: #3D4F68;
-      --muted:     #6B7280;
-      --accent:    #C8B89A;
-      --company:   #B5763E;
-      --card-bg:   #F7F6F1;
+      --cream:   #F5F1E8;
+      --brown:   #4D392E;
+      --olive:   #7F7A31;
+      --ink:     #3A3A39;
+      --tan:     #B29A76;
+      --card-bg: #E8E7E2;
     }
 
     html { scroll-behavior: smooth; }
 
     body {
-      background-color: var(--bg);
-      color: var(--navy);
+      background-color: var(--cream);
+      color: var(--brown);
       font-family: 'Averia Serif Libre', serif;
       font-weight: 300;
       font-size: 16px;
@@ -56,7 +55,7 @@
 
     nav .nav-links a {
       text-decoration: none;
-      color: var(--navy);
+      color: var(--brown);
       font-size: 15px;
       font-weight: 500;
       letter-spacing: 0.01em;
@@ -66,7 +65,7 @@
     nav .nav-links a:hover { opacity: 0.55; }
 
     nav .nav-links a.active {
-      border-bottom: 2px solid var(--navy);
+      border-bottom: 2px solid var(--brown);
       padding-bottom: 2px;
     }
 
@@ -77,7 +76,7 @@
     }
 
     nav .nav-icons a {
-      color: var(--navy);
+      color: var(--brown);
       opacity: 0.75;
       transition: opacity 0.2s;
     }
@@ -97,7 +96,7 @@
       font-family: 'Pangolin', cursive;
       font-size: clamp(36px, 4vw, 52px);
       font-weight: 400;
-      color: var(--navy);
+      color: var(--brown);
     }
 
     /* ── Experiences list ── */
@@ -130,7 +129,7 @@
       font-family: 'Pangolin', cursive;
       font-size: 20px;
       font-weight: 700;
-      color: var(--navy);
+      color: var(--ink);
       /* Pangolin only ships one weight, so font-weight alone does nothing —
          this shadow trick fakes a touch of extra stroke thickness. */
       text-shadow: 0.2px 0 currentColor, -0.2px 0 currentColor;
@@ -140,20 +139,20 @@
       font-family: 'Pangolin', cursive;
       font-size: 17px;
       font-weight: 400;
-      color: var(--navy);
+      color: var(--ink);
       white-space: nowrap;
     }
 
     .exp-company {
       font-size: 15px;
       font-weight: 700;
-      color: var(--company);
+      color: var(--olive);
       margin-bottom: 10px;
     }
 
     .exp-desc {
       font-size: 15px;
-      color: var(--navy);
+      color: var(--brown);
       line-height: 1.7;
       max-width: 900px;
     }
@@ -165,7 +164,7 @@
 
     .exp-expand-text {
       font-size: 15px;
-      color: var(--navy);
+      color: var(--brown);
       line-height: 1.7;
       max-width: 900px;
       margin-bottom: 16px;
@@ -194,7 +193,7 @@
     .exp-photo-scroll::-webkit-scrollbar { height: 6px; }
     .exp-photo-scroll::-webkit-scrollbar-track { background: transparent; }
     .exp-photo-scroll::-webkit-scrollbar-thumb {
-      background-color: var(--accent);
+      background-color: var(--tan);
       border-radius: 3px;
     }
 
@@ -205,7 +204,7 @@
 
     .exp-expand-list li {
       font-size: 15px;
-      color: var(--navy);
+      color: var(--brown);
       line-height: 1.7;
       margin-bottom: 10px;
       padding-left: 18px;
@@ -216,7 +215,7 @@
       content: "•";
       position: absolute;
       left: 0;
-      color: var(--navy);
+      color: var(--brown);
     }
 
     .exp-expand-list li:last-child { margin-bottom: 0; }

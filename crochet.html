@@ -13,18 +13,17 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:        #efeee8;
-      --navy:      #2E4256;
-      --navy-soft: #3D4F68;
-      --muted:     #6B7280;
-      --accent:    #C8B89A;
+      --cream:   #F5F1E8;
+      --brown:   #4D392E;
+      --olive:   #7F7A31;
+      --tan:     #B29A76;
     }
 
     html { scroll-behavior: smooth; }
 
     body {
-      background-color: var(--bg);
-      color: var(--navy);
+      background-color: var(--cream);
+      color: var(--brown);
       font-family: 'Averia Serif Libre', serif;
       font-weight: 300;
       font-size: 16px;
@@ -54,7 +53,7 @@
 
     nav .nav-links a {
       text-decoration: none;
-      color: var(--navy);
+      color: var(--brown);
       font-size: 15px;
       font-weight: 500;
       letter-spacing: 0.01em;
@@ -64,7 +63,7 @@
     nav .nav-links a:hover { opacity: 0.55; }
 
     nav .nav-links a.active {
-      border-bottom: 2px solid var(--navy);
+      border-bottom: 2px solid var(--brown);
       padding-bottom: 2px;
     }
 
@@ -75,7 +74,7 @@
     }
 
     nav .nav-icons a {
-      color: var(--navy);
+      color: var(--brown);
       opacity: 0.75;
       transition: opacity 0.2s;
     }
@@ -91,7 +90,7 @@
       margin: 0 auto;
       padding: 0 260px;
       font-size: 14px;
-      color: var(--navy-soft);
+      color: var(--brown);
       text-decoration: none;
       opacity: 0.8;
       transition: opacity 0.2s;
@@ -111,7 +110,7 @@
       font-family: 'Pangolin', cursive;
       font-size: clamp(36px, 4vw, 52px);
       font-weight: 400;
-      color: var(--navy);
+      color: var(--brown);
     }
 
     /* ── Crochet board: pieces are scattered across the page ── */
@@ -151,7 +150,7 @@
       white-space: nowrap;
       font-size: clamp(11px, 1.5cqw, 15px);
       line-height: 1.3;
-      color: var(--navy);
+      color: var(--brown);
     }
 
     /* ── Responsive ── */

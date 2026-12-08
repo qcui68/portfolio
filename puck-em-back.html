@@ -269,14 +269,15 @@
       flex: 0 0 auto;
     }
 
-    .icon-box {
+    .concept-body .icon-box {
       display: flex;
       align-items: center;
       justify-content: center;
-      background-color: rgba(245, 241, 232, 0.6);
+      background-color: rgba(245, 241, 232, 0.7);
+      border-radius: 6px;
     }
 
-    .icon-box svg { width: 62%; height: auto; }
+    .icon-box svg { width: 82%; height: auto; }
 
     /* ── Concept Selection: tan band, sage panel with a scalloped left edge ── */
     .band2 {
@@ -407,6 +408,22 @@
     .iter ul.bullets li { padding-left: 16px; }
     .iter ul.bullets li::before { left: 0; }
 
+    /* ── first iteration: demo video + labelled diagram ── */
+    .first-iter {
+      margin-top: 40px;
+      padding: 20px 4.2% 18px 0;
+      display: grid;
+      grid-template-columns: 33% minmax(0, 1fr);
+      column-gap: 6.8%;
+      align-items: start;
+      background-color: rgba(227, 207, 171, 0.42);
+      border-radius: 6px;
+    }
+    .first-iter-video { display: flex; flex-direction: column; align-items: center; }
+    .first-iter-title { align-self: flex-start; margin: 0 0 14px 20px; font-size: 18px; line-height: 1.3; }
+    .first-iter video { display: block; width: 52.7%; aspect-ratio: 9 / 16; object-fit: cover; background: #2b2b2b; }
+    .first-iter-diagram { display: block; width: 100%; height: auto; border-radius: 6px; margin-top: 6px; }
+
     /* ── User feedback + validation ── */
     .feedback {
       display: grid;
@@ -482,6 +499,10 @@
       .compare-label { text-align: left; padding: 0 18px 8px; }
       .compare-cell { padding: 4px 18px; }
       .compare-cell::before { content: attr(data-concept); display: block; padding-left: 4px; font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--olive); }
+
+      .first-iter { grid-template-columns: 1fr; padding: 16px 16px 18px; row-gap: 14px; }
+      .first-iter-title { margin-left: 0; }
+      .first-iter video { width: min(220px, 70%); }
 
       /* iteration + validation tables: each row becomes a stacked card with labelled cells */
       .iter, .valid { row-gap: 14px; }
@@ -666,7 +687,15 @@
             <img src="photos/puck-concept/engaging-1.jpg" alt="Arcade scoreboards showing the high score" style="--h:70px; --ar:366/113" />
             <p class="cap">High score displayed to encourage others to beat it</p>
             <div class="icon-box" style="--h:69px; --ar:117/112" role="img" aria-label="Speaker icon">
-              <svg viewBox="0 0 64 56" fill="none" stroke="#C4C7CA" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h11l16-13v40L15 35H4z" fill="#C4C7CA"/><path d="M40 18c4 5 4 15 0 20M48 11c8 9 8 25 0 34"/></svg>
+              <svg viewBox="0 0 100 100" fill="none" stroke="#D1D5D8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <g transform="translate(-0.9 0.5) rotate(-30 50 50)">
+                  <rect x="17" y="40" width="13" height="20" rx="2" fill="#D1D5D8"/>
+                  <path d="M30 40 L51 25 L51 75 L30 60 Z" fill="#D1D5D8"/>
+                  <path d="M59 41 A12 12 0 0 1 59 59"/>
+                  <path d="M66 33 A22 22 0 0 1 66 67"/>
+                  <path d="M73 25 A32 32 0 0 1 73 75"/>
+                </g>
+              </svg>
             </div>
             <p class="cap">Audio feedback when you score</p>
           </div>
@@ -680,7 +709,7 @@
               <img src="photos/puck-concept/easy-2.jpg" alt="Game instructions panel" style="--h:89px; --ar:97/143" />
             </div>
             <p class="cap">Simple instructions in short sentences</p>
-            <img src="photos/puck-concept/easy-3.jpg" alt="Arcade game with a large clear scoreboard" style="--h:85px; --ar:107/137" />
+            <img src="photos/puck-concept/easy-3.jpg" alt="Arcade game with a large clear scoreboard" style="--h:84px; --ar:195/112" />
             <p class="cap">Scoreboard is clear and big</p>
           </div>
         </div>
@@ -832,6 +861,17 @@
     <section class="section wrap">
       <h2>Prototyping, Testing, and Iterating</h2>
       <p>After the game was built, we had many people in our stakeholder group to test play and gather feedback from them.</p>
+
+      <div class="first-iter">
+        <div class="first-iter-video">
+          <p class="first-iter-title">First iteration of our game!</p>
+          <video controls preload="metadata" poster="photos/puck-em-back-demo-poster.jpg" aria-label="Demo of people playing the first iteration of Puck 'em Back">
+            <source src="photos/puck-em-back-demo.mp4" type="video/mp4">
+            Your browser doesn't support embedded video.
+          </video>
+        </div>
+        <img class="first-iter-diagram" src="photos/arcade-components.png" alt="Labeled diagram of the Puck 'em Back table: scoreboard, timer and score display, LED light strip, rails, puck, start button, speakers, target modules and striker" />
+      </div>
 
       <div class="iter">
         <div class="iter-row iter-head">
