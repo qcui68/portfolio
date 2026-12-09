@@ -443,6 +443,7 @@
     }
 
     .feedback figure img { display: block; width: 100%; aspect-ratio: 370 / 222; object-fit: cover; }
+    .feedback figure .photo-frame { margin: 0; }
     .feedback figcaption { margin-top: 8px; font-family: 'Averia Serif Libre', serif; font-weight: 300; font-size: 11px; line-height: 1.4; }
 
     .metric { margin-top: 28px; }
@@ -954,7 +955,9 @@
 
         <!-- Replace photos/puck-concept/daid-team.jpg with the real photo (same filename) -->
         <figure>
-          <img src="photos/puck-concept/daid-team.jpg" alt="Our team presenting the game at Design and Innovation Day" />
+          <div class="photo-frame">
+            <img src="photos/puck-concept/daid-team.jpg" alt="Our team presenting the game at Design and Innovation Day" />
+          </div>
           <figcaption>Our team presenting at Design and Innovation Day</figcaption>
         </figure>
       </div>
