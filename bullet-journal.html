@@ -54,10 +54,15 @@
     nav .nav-links a {
       text-decoration: none;
       color: var(--brown);
-      font-size: 15px;
+      font-size: 17px;
       font-weight: 500;
       letter-spacing: 0.01em;
       transition: opacity 0.2s;
+    }
+
+    @media (max-width: 900px) {
+      nav .nav-links { gap: 20px; }
+      nav .nav-links a { font-size: 16px; }
     }
 
     nav .nav-links a:hover { opacity: 0.55; }
@@ -111,6 +116,21 @@
       font-size: clamp(36px, 4vw, 52px);
       font-weight: 400;
       color: var(--brown);
+    }
+
+    /* ── Coming soon ── */
+    .coming-soon {
+      width: 100%;
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 0 260px 120px;
+      min-height: 40vh;
+    }
+
+    .coming-soon p {
+      font-family: 'Pangolin', cursive;
+      font-size: 24px;
+      color: var(--olive);
     }
 
     /* ── Viewer ── */
@@ -178,6 +198,7 @@
       .back-link { padding: 0 24px; }
       .page-header { padding: 24px 24px 20px; }
       .viewer { padding: 0 24px 60px; }
+      .coming-soon { padding: 0 24px 80px; }
       .viewer-stage { gap: 12px; }
       .viewer-arrow { width: 40px; height: 40px; }
     }
@@ -210,56 +231,10 @@
     <h1>Bullet Journal</h1>
   </div>
 
-  <!-- ── Viewer ── -->
-  <main class="viewer">
-    <div class="viewer-stage">
-      <button class="viewer-arrow" id="prevBtn" aria-label="Previous page">&#8249;</button>
-      <div class="viewer-image-wrap">
-        <img id="viewerImage" src="" alt="Bullet journal page" />
-      </div>
-      <button class="viewer-arrow" id="nextBtn" aria-label="Next page">&#8250;</button>
-    </div>
-    <p class="viewer-counter" id="viewerCounter"></p>
+  <!-- ── Coming soon (the page viewer is in git history: restore it when the pages are ready) ── -->
+  <main class="coming-soon">
+    <p>Coming soon!</p>
   </main>
-
-  <script>
-    const pages = [
-      "photos/creative-corner/bullet-journal/IMG_3931.jpeg",
-      "photos/creative-corner/bullet-journal/IMG_3932.jpeg",
-      "photos/creative-corner/bullet-journal/IMG_3933.jpeg",
-      "photos/creative-corner/bullet-journal/IMG_3937.jpeg",
-      "photos/creative-corner/bullet-journal/IMG_7099.png",
-      "photos/creative-corner/bullet-journal/IMG_7189.png",
-      "photos/creative-corner/bullet-journal/IMG_7190.png",
-      "photos/creative-corner/bullet-journal/IMG_7195.png"
-    ];
-
-    let index = 0;
-    const img = document.getElementById('viewerImage');
-    const counter = document.getElementById('viewerCounter');
-
-    function render() {
-      img.src = pages[index];
-      counter.textContent = (index + 1) + ' / ' + pages.length;
-    }
-
-    document.getElementById('prevBtn').addEventListener('click', () => {
-      index = (index - 1 + pages.length) % pages.length;
-      render();
-    });
-
-    document.getElementById('nextBtn').addEventListener('click', () => {
-      index = (index + 1) % pages.length;
-      render();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') document.getElementById('prevBtn').click();
-      if (e.key === 'ArrowRight') document.getElementById('nextBtn').click();
-    });
-
-    render();
-  </script>
 
 </body>
 </html>

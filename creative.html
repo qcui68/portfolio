@@ -54,10 +54,15 @@
     nav .nav-links a {
       text-decoration: none;
       color: var(--brown);
-      font-size: 15px;
+      font-size: 17px;
       font-weight: 500;
       letter-spacing: 0.01em;
       transition: opacity 0.2s;
+    }
+
+    @media (max-width: 900px) {
+      nav .nav-links { gap: 20px; }
+      nav .nav-links a { font-size: 16px; }
     }
 
     nav .nav-links a:hover { opacity: 0.55; }
@@ -159,18 +164,21 @@
       z-index: 1;
       height: auto;
       pointer-events: none;
-      clip-path: var(--rest-clip, inset(0));
+      /* deep, soft shadow set a little below the object so it looks like it hovers
+         above the desk (sized with the desk, so every object is lit the same way) */
+      filter: drop-shadow(0.12cqw 0.62cqw 0.42cqw rgba(30, 20, 14, 0.5))
+              drop-shadow(0.05cqw 0.14cqw 0.1cqw rgba(30, 20, 14, 0.3));
+      transform: translateY(-1.5%);
       transform-origin: 50% 90%;
       transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.3, 1),
-                  filter 0.25s ease,
-                  clip-path 0.25s ease;
+                  filter 0.25s ease;
     }
 
     .desk-link:hover + .desk-item,
     .desk-link:focus-visible + .desk-item {
       transform: translateY(-6%) scale(1.07) rotate(-1.5deg);
-      filter: drop-shadow(0 10px 8px rgba(77, 57, 46, 0.28));
-      clip-path: inset(0);
+      filter: drop-shadow(0.15cqw 1.1cqw 0.8cqw rgba(30, 20, 14, 0.45))
+              drop-shadow(0.05cqw 0.2cqw 0.14cqw rgba(30, 20, 14, 0.25));
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -219,7 +227,7 @@
   <main class="desk-hero">
     <div class="desk-heading">
       <h1>Creative Corner</h1>
-      <p>When I’m not deep in the lab soldering my next project, you can find me at my desk doing something creative.</p>
+      <p>When I’m not deep in the lab soldering my next project, you can find me at my desk doing something creative. Feel free to click around and see what I’m up to!</p>
     </div>
 
     <div class="desk-crop">
